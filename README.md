@@ -2,7 +2,7 @@
 
 **Yes, in the three-loop matrix model.** Two configurations have the same slightly reduced total coupling. One raises the lowest energy level and the other lowers it. This remains possible arbitrarily close to the symmetric configuration.
 
-[Five-page proof](note.pdf) · [Exact checks](verify.py) · [Polynomial checks](identities.smt2) · [LaTeX source](note.tex)
+[Six-page proof](note.pdf) · [Exact checks](verify.py) · [Polynomial checks](identities.smt2) · [LaTeX source](note.tex)
 
 The question comes from Virgil Waters, [*VMS*, Particle Mechanics — Math Walk-Through, §8, pp. 6–8](https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Walkthrough.pdf#page=6), archived on [Zenodo](https://doi.org/10.5281/zenodo.17239587). Page 7 uses the coupling sum to estimate the neutron–proton mass difference. The first test on page 8 asks whether a smaller sum guarantees the sign of that difference.
 
@@ -36,6 +36,12 @@ $$
 The determinant is $+46656/3783025$ in A and $-46656/3783025$ in B. Thus all levels in A exceed the reference level, while B has one below it. Both lowest levels are positive. The gap between the calculations arises because the exact lowest mode can change its shape. The coupling sum only tracks the energy of the original uniform mode.
 
 For any positive triple compared with this reference, the exact shift has the sign of $4-x^2-y^2-z^2-xyz$. The [proof](note.pdf) gives a sharp bound when only the mean and spread are known. It also constructs two triples that agree in both mean and spread but still give opposite signs.
+
+## What if the orientations are constrained?
+
+Page 4 gives an exact local test. Suppose the allowed configurations form a smooth family through the symmetric reference, and the total coupling has a nonzero first derivative in some direction. Then the smaller-total rule holds nearby **if and only if every nearby configuration with total 3 has all three couplings equal to 1**.
+
+One way to see the obstruction is to redistribute the couplings at total 3. The uniform mode still has energy 1, but with unequal couplings it is no longer an eigenvector. The true lowest level is strictly below 1. If the total can then be reduced slightly, that strict inequality persists. The proof also gives the converse and explains how to test a proposed overlap law.
 
 ## What this establishes
 

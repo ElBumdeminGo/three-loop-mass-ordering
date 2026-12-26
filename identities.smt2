@@ -29,10 +29,13 @@
 (check-sat)
 (pop 1)
 
-; 2. Sign test at the reference and on the slice.
+; 2. Sign test at the reference, on the slice and on the Section 8 families.
+(define-fun dh () Real (- 1 (/ (sq h) 8)))
 (push 1)
 (assert (or (distinct (poly 2 x y z) (* 2 (- 4 (score x y z))))
-            (distinct (poly 2 1 (+ d h) (- d h)) (* 2 (- (* 3 (- 1 (sq d))) (sq h))))))
+            (distinct (poly 2 1 (+ d h) (- d h)) (* 2 (- (* 3 (- 1 (sq d))) (sq h))))
+            (distinct (* 32 (poly 2 1 (+ dh h) (- dh h)))
+                      (- (+ (* 16 (sq h)) (* 3 (sq (sq h))))))))
 (check-sat)
 (pop 1)
 

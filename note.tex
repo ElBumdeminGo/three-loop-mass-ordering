@@ -12,7 +12,7 @@
 \fancyhead[L]{\sffamily\small\color{sea}\bfseries MATHEMATICAL PHYSICS}
 \fancyhead[R]{\sffamily\small\color{muted}Three coupled loops}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex \enspace / \enspace AI-generated research note \enspace / \enspace 26 December 2026}
-\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \enspace 5}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \enspace 6}
 \renewcommand{\headrulewidth}{0.5pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -101,9 +101,9 @@ Put $d=\cos\theta$, $h=\sqrt{6}\sin\theta$ for small $\theta>0$. The sum decreas
 The individual changes of order $\theta$ cancel in the sum. The spectral correction is then of the same order as the proposed signal. A nonzero linear term along a fixed path would instead control the sign sufficiently close to symmetry.
 
 \newpage
-\head{What an orientation constraint must do}
+\head{A geometric example with three linked rings}
 \sect{4\quad One common geometric rule}
-The algebra above uses only the three couplings. To test whether an orientation interpretation alone fixes the sign, take unit normals $n_i$ to three loop planes. Use the same overlap $|n_i\cdot n_j|$ for every pair. This is the normalized projected area of one planar disk onto the other plane. We introduce it as a geometric example. Section~8 of [1] does not prescribe this function.
+The checklist in [1, p.~12] asks for a coupling proposal from geometry, followed by binding and stability checks. Take unit normals $n_i$ to three loop planes. Use the same overlap $|n_i\cdot n_j|$ for every pair. This is the normalized projected area of one planar disk onto the other plane. We introduce it as a geometric example. Section~8 of [1] does not prescribe this function.
 
 Use the reference overlap $1/4$ as the coupling unit. Set
 \begin{align*}
@@ -120,12 +120,46 @@ Take congruent circular routes of radius $R$ centered at $-R e_z/100$, $R e_z/10
 
 The routes stay disjoint and pairwise linked for $0\le\sin\theta\le1/20$, $d=\cos\theta>0$, $0\le h\le\sqrt6\sin\theta$. For each pair let $a$ be the center separation and $L$ the line where the planes meet. Direct substitution gives $|n_i\cdot n_j|<1/2$ and $|(n_i\times n_j)_z|>1/8$. The chord midpoints on $L$ are separated by more than $a/8$ and at most $a$. Each center lies within $2a/\sqrt3$ of $L$. Hence each half-chord length differs from $R$ by at most $4a^2/(3R)<a/8$. The endpoints interleave, so each circle crosses the other disk once in its interior. This proves linking without changing topology.
 
+Disjoint compact circles have disjoint thin tubular neighborhoods. In each tube, let $\varphi_i$ be the azimuth around the axis through the circle's center. Extend the momentum one-form as $\hbar k_i\,\dd\varphi_i$. Its integral is unchanged under any small closed deformation in the tube, since the winding number is fixed. Thus the phase action in [2, \S0.1] is stationary there. A steady azimuthal current independent of $\varphi_i$ has zero divergence and is tangent to the tube wall. This checks local conservation for this choice of current.
+
 \sect{6\quad Limits of the conclusion}
 The calculation keeps the background static and the phase integers fixed. It treats the exit-gap requirement of [1, pp.~7--8, 12--13] as a separate condition. No microscopic exit action, complete hand-off dynamics or particle identification is derived here. A restriction on allowed overlaps could rescue the sign. For a symmetric reference it must exclude every smaller-sum triple with $x^2+y^2+z^2+xyz\ge4$ to guarantee a strictly heavier state.
 
 \newpage
+\head{Which orientation constraints save the sign?}
+\sect{7\quad An exact local criterion}
+Let $F(u)=(x,y,z)$ give the three positive couplings in terms of the \emph{remaining} continuous parameters $u$ after any admissibility constraints have been imposed. Discrete labels are fixed on this family. Suppose $F$ is continuously differentiable on an open parameter patch around $u=0$, $F(0)=(1,1,1)$, and the total $S=x+y+z$ has nonzero derivative there.
+
+\kw{Theorem.} The following two properties are equivalent, each in some neighborhood of $0$.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item Every allowed configuration with $S<3$ has $\lambda>E-2$.
+\item Every allowed configuration with $S=3$ has $(x,y,z)=(1,1,1)$.
+\end{enumerate}
+If the second property fails, arbitrarily close to $0$ there are two configurations with \emph{the same} $S<3$ and strictly opposite shifts.
+
+\kw{Proof.} Since some partial derivative of $S$ is nonzero, the inverse function theorem lets us replace that parameter by $\sigma=S-3$ and keep the others, denoted by $w$. Work in a small product neighborhood with reference $(0,0)$. Write
+\[
+ Q(\sigma,w)=x^2+y^2+z^2+xyz .
+\]
+At the reference $\nabla_{(x,y,z)}Q=(3,3,3)$, so $\partial_\sigma Q(0,0)=3$ because $\partial_\sigma S=1$. Shrink the neighborhood so that $\partial_\sigma Q>0$ throughout. If property 2 holds, then $Q(0,w)=4$, so $Q(\sigma,w)<4$ for $\sigma<0$. Equation (2) gives property 1.
+
+Conversely, at $\sigma=0$ the uniform vector has energy $E-2$. For unequal couplings it cannot be an eigenvector since the row sums differ. Thus the lowest energy is strictly smaller, or $Q(0,w)>4$. If such $w$ occur arbitrarily close to zero, continuity gives $Q(\sigma,w)>4$ for sufficiently small negative $\sigma$. At that same $\sigma$, $Q(\sigma,0)<4$. Both signs occur. \hfill$\square$
+
+\sect{8\quad How much freedom is enough?}
+If the derivative of $F$ at $0$ has rank at least two, some derivative along $w$ is nonzero. Property 2 then fails. This conclusion requires neither independent control of all three edges nor a specific formula for the overlaps.
+
+Rank one alone does not settle the issue. For $j=1,2$ consider
+\[
+ (x,y,z)=(1,1+\sigma/2+t^j,1+\sigma/2-t^j).
+\]
+At the origin the ranks are two and one, respectively. In either case take $\sigma=-t^{2j}/4$ for small $t>0$. The expression in (3) is $-t^{2j}/4-3t^{4j}/64<0$. Replacing $t$ by zero \emph{at the same $\sigma$} gives a positive shift.
+
+\kw{Boundary of the theorem.} The reference must lie in the smooth family being tested. If it is isolated, on a boundary, or a critical point of $S$, use (2) directly. No such family of physical neutron states is assumed to exist.
+
+\newpage
 \head{A sharp bound when only the spread is known}
-\sect{7\quad What additional information suffices?}
+\sect{9\quad What additional information suffices?}
 Let $m=(x+y+z)/3<1$ and measure the spread by $s\ge0$ with
 \[
  6s^2=(x-m)^2+(y-m)^2+(z-m)^2.
@@ -150,19 +184,19 @@ bounds $abc$ by $2s^3$ from above. The upper endpoint is attained by $(a,b,c)=(2
 \]
 Taking the sign proves (4). All row sums stay below $3m<3$, so the levels stay positive. \hfill$\square$
 
-\sect{8\quad Even matching both moments can leave the sign open}
+\sect{10\quad Even matching both moments can leave the sign open}
 For $t=1/66$ set $m=(1-6t^2)/(1-3t^2)$ and $s=(m+2)t$. Compare the two triples
 \[
  (m+2s,m-s,m-s),\qquad (m-2s,m+s,m+s).
 \]
 They are positive and have identical sums and spreads. Their common part $3m^2+m^3+(6-3m)s^2$ in (5) is exactly $4$. Their remaining products are $+2s^3$ and $-2s^3$, respectively. The first is lighter and the second heavier, even with two identical couplings in each configuration. The construction persists as $t$ tends to zero from above.
 
-\sect{9\quad How to apply the result}
+\sect{11\quad How to apply the result}
 If the three couplings are available, (2) settles the ordering with no diagonalization. If only the mean and spread are known, (4) is the best uniform guarantee. A stronger microscopic restriction can also suffice. For example, if no edge strengthens and at least one weakens strictly, then $Q$ decreases because all its partial derivatives are positive. Knowing only that the total decreased does not imply that condition.
 
 \newpage
 \head{Source audit and reproducibility}
-\sect{10\quad Which step was tested?}
+\sect{12\quad Which step was tested?}
 The single target is the inference from the coupling sum to the mass ordering in [1], \S8, p.~7, under the first-order calculation, and its sign test on p.~8, item~1. The matrix on p.~6 and the use of its lowest level are retained. The archived narrative [3], \S\S14--15, gives the same test. The issue is the extension from a first variation to a universal sign claim.
 
 \kw{Independent checks.} For an untwisted ring [2, \S\S1.1--1.3], phase closure gives $2\pi R p=2\pi k\hbar$. Hence $L_z=k\hbar$ and the nonrelativistic energy is $k^2\hbar^2/(2m_0 R^2)$ for a particle of mass $m_0$. Acting on the periodic modes $\exp(ik\phi)$ with $-i\hbar\partial_\phi$ and its square divided by $2m_0 R^2$ gives the same results [5]. This checks phase quantization independently of the overlap example.
@@ -171,12 +205,12 @@ For the symmetric three-loop system [1, p.~6], $C$ is the all-ones matrix minus 
 
 \kw{Related work.} Westberg [6, \S2.4] compares stiffnesses with equal edges within each system and retains the expected mass ordering. Liu [7, p.~5] studies a finite rotation algorithm on inputs whose exact ordering agrees with the sum. Here the exact spectrum itself reverses that ordering. No stiffness assumption or approximate eigensolver enters. Priority has not been established.
 
-\sect{11\quad Reproduction}
+\sect{13\quad Reproduction}
 Run \texttt{python verify.py} with Python 3.9 or later. Rational determinants, quadratic forms and root intervals certify the examples. The script optionally checks the archived PDFs [1,3] in that order. The file \texttt{identities.smt2} contains six counterexample queries about the polynomial steps. Both Z3 and cvc5 returned \texttt{unsat} for all six. The solvers check the algebra only. The plot uses bisection for display.
 
 \sect{Sources}
 {\small
-[1] V. Waters, \href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Walkthrough.pdf\#page=6}{\emph{Particle Mechanics --- Math Walk-Through}}, \S8, pp.~6--8, and \S11. In \emph{VMS}, Zenodo, 30 September 2025, \rec. Items [2] and [3] are in the same record.
+[1] V. Waters, \href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Walkthrough.pdf\#page=6}{\emph{Particle Mechanics --- Math Walk-Through}}, \S8, pp.~6--8, and \S\S10--11. In \emph{VMS}, Zenodo, 30 September 2025, \rec. Items [2] and [3] are in the same record.
 
 [2] V. Waters, \href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Appendix.pdf}{\emph{Particle Mechanics --- Math Appendix}}, \S\S0--1, 8.\\
 \relax [3] V. Waters, \href{https://zenodo.org/records/17239587/files/Particle_Mechanics_Narrative.pdf}{\emph{Particle Mechanics --- Narrative}}, pp.~7--8, archived edition.\\

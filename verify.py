@@ -97,6 +97,23 @@ def linking_bounds():
         check(loss < a/8 and 2*(1-loss) > a, "interleaved chord endpoints")
 
 
+def constrained_examples():
+    """Section 8. Compare configurations on two smooth parameter families."""
+    for j in (1, 2):
+        for k in range(4, 17):
+            t = F(1, 2**k)
+            h = t**j
+            sigma = -h*h/4
+            d = 1+sigma/2
+            weaker = (F(1), d, d)
+            redistributed = (F(1), d+h, d-h)
+            check(sum(weaker) == sum(redistributed) == 3+sigma, "same reduced total")
+            check(3*(1-d*d)-h*h == -h*h/4 - 3*h**4/64, "constrained residual")
+            rotation_case(d, F(0), 1)
+            rotation_case(d, h, -1)
+    print("PASS  26 constrained pairs, spanning both Jacobian ranks.")
+
+
 def matched_spread():
     """Same mean AND spread, different sign. The product of deviations decides."""
     t = F(1, 66)
@@ -130,6 +147,7 @@ def main():
         check(F(integer, 10**12) < low <= high < F(integer+1, 10**12),
               "published enclosure")
         print(f"{label}  det(2I-C) = {D}  shift {fmt((low+high)/2)}")
+    constrained_examples()
     print("Same sum and spread")
     matched_spread()
     # Rational parametrization of h^2 = 6(1-d^2), approaching symmetry.
