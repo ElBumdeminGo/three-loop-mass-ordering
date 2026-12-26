@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=15pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006A62}
+\definecolor{rust}{HTML}{A23D16}
+\definecolor{muted}{HTML}{455F73}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={When weaker total coupling lowers the bonding level},
+  pdfauthor={OpenAI Codex (AI-generated research note)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries MATHEMATICAL PHYSICS}
+\fancyhead[R]{\sffamily\small\color{muted}Three coupled loops}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}OpenAI Codex \enspace / \enspace AI-generated research note \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \enspace 5}
+\renewcommand{\headrulewidth}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\sect}[1]{\par\addvspace{9pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\nobreak}
+\newcommand{\kw}[1]{\textcolor{sea}{\textbf{#1}}}
+\newcommand{\pmw}{\href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Walkthrough.pdf}{Walk-Through}}
+\newcommand{\rec}{\href{https://doi.org/10.5281/zenodo.17239587}{10.5281/zenodo.17239587}}
+\newcommand{\rules}{\href{https://vms-institute.org/challenge/}{VMS Challenge}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\figfile}{\IfFileExists{ordering.pdf}{\includegraphics[width=.94\linewidth]{ordering.pdf}}{\includegraphics[width=.94\linewidth]{ordering.png}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\head{When weaker total coupling lowers\\the bonding level}
+{\sffamily\color{muted}A sign test for the three-loop model in V. Waters, VMS (2025)}
+
+\sect{The question}
+Does a smaller sum of three positive pair couplings force a higher mass? Section 8 of the Particle Mechanics \pmw{} [1, pp.~6--8] uses the lowest level of a symmetric matrix for the mass and gives this sign test for proton and neutron configurations. The first-order estimate is correct. \textbf{The sign does not follow from the sum, even arbitrarily close to equal couplings.}
+
+Write the common diagonal as $E$ and take the symmetric reference coupling as the unit. The three edge weights are $(x,y,z)$ in order $12,13,23$. The comparison uses
+\[
+ H=E I-C,\qquad C=\begin{pmatrix}0&x&y\\x&0&z\\y&z&0\end{pmatrix},
+ \qquad \lambda=\lambda_{\min}(H),\qquad \lambda_p=E-2.
+\]
+Mass is proportional to $\lambda$ with the same positive scale. Set $E=3$, so $\lambda_p=1$ and the relative shift $\Delta=(\lambda-\lambda_p)/\lambda_p$ equals $\lambda-1$.
+
+\sect{Two configurations with the same sum}
+Take $(x,y,z)=(1,d+h,d-h)$ with $d=1943/1945$. Both rows have total coupling $3-4/1945$. The first-order estimate of $\Delta$ is $8/5835$ in both rows.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\hline
+Case & $h$ & $\det(2I-C)$ & $\Delta$ from the full matrix & Ordering\\
+\hline
+A & $0$ & $+46656/3783025$ & $+0.001370958452$ & \kw{Heavier}\\
+B & $216/1945$ & $-46656/3783025$ & $-0.001372210322$ & \textcolor{rust}{\textbf{Lighter}}\\
+\hline
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+{\centering\figfile\par}
+\vspace{-2pt}
+{\small\color{muted}Both signs are exact. The decimals are rounded. Changing $h$ redistributes coupling while keeping the sum fixed. The mass ordering changes at $h=\sqrt{3(1-d^2)}$.}
+
+\kw{Scope.} This tests the sign inference in the effective matrix model. Whether a microscopic model admits these particular inputs is a separate question (p.~3). This note has not been peer reviewed or submitted for the prize.
+
+\newpage
+\head{An exact test for the sign}
+\sect{1\quad The determinant decides}
+For positive $x,y,z$, the eigenvalues of $C$ are real. Their sum is zero and their product is $2xyz>0$, so exactly one is positive. Call it $r$. Since $\lambda=E-r$, for $E>2$ the sign of the relative mass shift is the sign of $2-r$. The two other factors of $\det(2I-C)$ are strictly positive. Expanding,
+\begin{align}
+ p(t)&=\det(tI-C)=t^3-(x^2+y^2+z^2)t-2xyz, \tag{1}\\
+ \operatorname{sgn}\Delta
+ &= \operatorname{sgn}\big[4-(x^2+y^2+z^2+xyz)\big]. \tag{2}
+\end{align}
+This also gives a test with a nonsymmetric reference. Replace $2$ by its positive root $r_p$ in $p(t)$ and compare $p(r_p)$ with zero, assuming the same $E>r_p$.
+
+For $(1,d+h,d-h)$, with $0\le h<d<1$, Eq.~(2) reduces to
+\[
+ \boxed{\ \operatorname{sgn}\Delta=\operatorname{sgn}\big[3(1-d^2)-h^2\big].\ } \tag{3}
+\]
+All row sums of $C$ are strictly below $3$. The eigenvalue equation at a component of largest absolute value gives $r<3$. Thus both examples have $0<\lambda<E=3$, as required for a positive bound level. In B, $h^2=6(1-d^2)$, so (3) gives the opposite sign to A.
+
+\sect{2\quad A direct check without solving a cubic}
+For $q=(u,v,w)\tr$, the energy relative to the reference completes to squares,
+\begin{align*}
+ q\tr(2I-C)q={}&\tfrac12(u+v-2dw)^2+\tfrac32(u-v-2hw/3)^2\\
+ &+\tfrac23\big[3(1-d^2)-h^2\big]w^2 .
+\end{align*}
+In A this is positive for every nonzero $q$. In B set $q=(d+h/3,d-h/3,1)\tr$. Both squares vanish and the remaining term is negative. Minimization over unit vectors gives the claimed level ordering [4]. The zero case in (3) also follows immediately.
+
+\sect{3\quad Why first order can miss the sign}
+The uniform unit vector $e=(1,1,1)\tr/\sqrt{3}$ gives $e\tr H e=E-2(x+y+z)/3$. At the reference, $e$ is the simple lowest mode. Differentiating the normalized eigenvalue equation there gives $\dd\lambda=e\tr(\dd H)e$, exactly the first-order formula of [1, p.~7]. Away from the reference, the same Rayleigh quotient is an \emph{upper bound} on the lowest level.
+
+Put $d=\cos\theta$, $h=\sqrt{6}\sin\theta$ for small $\theta>0$. The sum decreases by $2(1-\cos\theta)$, but (3) gives a negative shift. Indeed $p(2)=-6\sin^2\theta$ and $p'(2)=9+O(\theta^2)$. At $E=3$, expansion about the simple root gives
+\[
+ \Delta_{\rm first}=\tfrac23\theta^2+O(\theta^4),\qquad
+ \Delta_{\rm full}=-\tfrac23\theta^2+O(\theta^4).
+\]
+The individual changes of order $\theta$ cancel in the sum. The spectral correction is then of the same order as the proposed signal. A nonzero linear term along a fixed path would instead control the sign sufficiently close to symmetry.
+
+\newpage
+\head{What an orientation constraint must do}
+\sect{4\quad One common geometric rule}
+The algebra above uses only the three couplings. To test whether an orientation interpretation alone fixes the sign, take unit normals $n_i$ to three loop planes. Use the same overlap $|n_i\cdot n_j|$ for every pair. This is the normalized projected area of one planar disk onto the other plane. We introduce it as a geometric example. Section~8 of [1] does not prescribe this function.
+
+Use the reference overlap $1/4$ as the coupling unit. Set
+\begin{align*}
+ n_1&=(\sqrt{3/8},\sqrt{5/8},0),\quad
+ n_2=(-\sqrt{3/8},\sqrt{5/8},0),\\
+ n_3&=\left(h/\sqrt6,\ d/\sqrt{10},\ \sqrt{1-h^2/6-d^2/10}\right).
+\end{align*}
+Their dot products multiplied by four are $1,d+h,d-h$. For $d=\cos\theta$, $h=\sqrt6\sin\theta$, the third normal moves along a great circle through its reference value with the first two fixed. At the same $d$, setting $h=0$ gives case A. Both changes can be arbitrarily small. No coupling scale changes.
+
+The construction is robust to the choice of overlap. Suppose a continuous common pair function $f(n_i\cdot n_j)$ takes values on both sides of $f(c)>0$ in every neighborhood of some $0<c<1$. The Gram matrix with diagonal $1$ and all other entries $c$ has eigenvalues $1-c,1-c,1+2c$. It remains positive definite under small independent changes of its three off-diagonal entries. The intermediate value theorem and Gram factorization thus realize both families near symmetry after normalization by $f(c)$. This argument requires independent local freedom of the three inner products.
+
+\sect{5\quad Closure and linking}
+Take congruent circular routes of radius $R$ centered at $-R e_z/100$, $R e_z/100$ and the origin, respectively. With signed tangential momentum $p_i=\hbar k_i/R$, $k_i=1,1,-1$, the phase integrals are $2\pi k_i$ in units of $\hbar$ [2, \S\S0.1, 1.1--1.2]. They are invariant under the rigid changes of orientation. The circles can be held static as geometric paths.
+
+The routes stay disjoint and pairwise linked for $0\le\sin\theta\le1/20$, $d=\cos\theta>0$, $0\le h\le\sqrt6\sin\theta$. For each pair let $a$ be the center separation and $L$ the line where the planes meet. Direct substitution gives $|n_i\cdot n_j|<1/2$ and $|(n_i\times n_j)_z|>1/8$. The chord midpoints on $L$ are separated by more than $a/8$ and at most $a$. Each center lies within $2a/\sqrt3$ of $L$. Hence each half-chord length differs from $R$ by at most $4a^2/(3R)<a/8$. The endpoints interleave, so each circle crosses the other disk once in its interior. This proves linking without changing topology.
+
+\sect{6\quad Limits of the conclusion}
+The calculation keeps the background static and the phase integers fixed. It treats the exit-gap requirement of [1, pp.~7--8, 12--13] as a separate condition. No microscopic exit action, complete hand-off dynamics or particle identification is derived here. A restriction on allowed overlaps could rescue the sign. For a symmetric reference it must exclude every smaller-sum triple with $x^2+y^2+z^2+xyz\ge4$ to guarantee a strictly heavier state.
+
+\newpage
+\head{A sharp bound when only the spread is known}
+\sect{7\quad What additional information suffices?}
+Let $m=(x+y+z)/3<1$ and measure the spread by $s\ge0$ with
+\[
+ 6s^2=(x-m)^2+(y-m)^2+(z-m)^2.
+\]
+At fixed $m,s$, \textbf{every positive triple is heavier than the reference} if and only if
+\[
+ \boxed{\quad s<\sqrt{3(1-m)}-(1-m).\quad} \tag{4}
+\]
+Here the ordering refers to the lowest level at $E=3$. The bound is sharp for every feasible $m,s$. Equality permits a tie. Above it a lighter configuration is possible.
+
+\kw{Proof.} Write the three deviations as $a,b,c$, so $a+b+c=0$ and $ab+bc+ca=-3s^2$. The quantity in (2) that must stay below four is
+\[
+ Q=x^2+y^2+z^2+xyz=3m^2+m^3+(6-3m)s^2+abc. \tag{5}
+\]
+The elementary identity
+\[
+ (a-b)^2(b-c)^2(c-a)^2=27\big[4s^6-(abc)^2\big]
+\]
+bounds $abc$ by $2s^3$ from above. The upper endpoint is attained by $(a,b,c)=(2s,-s,-s)$. It is feasible because positivity implies $3(m^2-s^2)=xy+yz+zx>0$. Thus the largest $Q$ occurs for $(x,y,z)=(m+2s,m-s,m-s)$, and
+\[
+ 4-Q_{\max}=(2+m+2s)\big[3(1-m)-(s+1-m)^2\big].
+\]
+Taking the sign proves (4). All row sums stay below $3m<3$, so the levels stay positive. \hfill$\square$
+
+\sect{8\quad Even matching both moments can leave the sign open}
+For $t=1/66$ set $m=(1-6t^2)/(1-3t^2)$ and $s=(m+2)t$. Compare the two triples
+\[
+ (m+2s,m-s,m-s),\qquad (m-2s,m+s,m+s).
+\]
+They are positive and have identical sums and spreads. Their common part $3m^2+m^3+(6-3m)s^2$ in (5) is exactly $4$. Their remaining products are $+2s^3$ and $-2s^3$, respectively. The first is lighter and the second heavier, even with two identical couplings in each configuration. The construction persists as $t$ tends to zero from above.
+
+\sect{9\quad How to apply the result}
+If the three couplings are available, (2) settles the ordering with no diagonalization. If only the mean and spread are known, (4) is the best uniform guarantee. A stronger microscopic restriction can also suffice. For example, if no edge strengthens and at least one weakens strictly, then $Q$ decreases because all its partial derivatives are positive. Knowing only that the total decreased does not imply that condition.
+
+\newpage
+\head{Source audit and reproducibility}
+\sect{10\quad Which step was tested?}
+The single target is the inference from the coupling sum to the mass ordering in [1], \S8, p.~7, under the first-order calculation, and its sign test on p.~8, item~1. The matrix on p.~6 and the use of its lowest level are retained. The archived narrative [3], \S\S14--15, gives the same test. The issue is the extension from a first variation to a universal sign claim.
+
+\kw{Independent checks.} For an untwisted ring [2, \S\S1.1--1.3], phase closure gives $2\pi R p=2\pi k\hbar$. Hence $L_z=k\hbar$ and the nonrelativistic energy is $k^2\hbar^2/(2m_0 R^2)$ for a particle of mass $m_0$. Acting on the periodic modes $\exp(ik\phi)$ with $-i\hbar\partial_\phi$ and its square divided by $2m_0 R^2$ gives the same results [5]. This checks phase quantization independently of the overlap example.
+
+For the symmetric three-loop system [1, p.~6], $C$ is the all-ones matrix minus $I$. Its spectrum is $2,-1,-1$, so $H$ has levels $E-2,E+1,E+1$. Equation~(1) reduces to $(t-2)(t+1)^2$. The derivative check on p.~2 recovers the stated first variation. Only the sign inference fails for the effective inputs above.
+
+\kw{Related work.} Westberg [6, \S2.4] compares stiffnesses with equal edges within each system and retains the expected mass ordering. Liu [7, p.~5] studies a finite rotation algorithm on inputs whose exact ordering agrees with the sum. Here the exact spectrum itself reverses that ordering. No stiffness assumption or approximate eigensolver enters. Priority has not been established.
+
+\sect{11\quad Reproduction}
+Run \texttt{python verify.py} with Python 3.9 or later. Rational determinants, quadratic forms and root intervals certify the examples. The script optionally checks the archived PDFs [1,3] in that order. The file \texttt{identities.smt2} contains six counterexample queries about the polynomial steps. Both Z3 and cvc5 returned \texttt{unsat} for all six. The solvers check the algebra only. The plot uses bisection for display.
+
+\sect{Sources}
+{\small
+[1] V. Waters, \href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Walkthrough.pdf\#page=6}{\emph{Particle Mechanics --- Math Walk-Through}}, \S8, pp.~6--8, and \S11. In \emph{VMS}, Zenodo, 30 September 2025, \rec. Items [2] and [3] are in the same record.
+
+[2] V. Waters, \href{https://vms-institute.org/theory/pdf/Particle_Mechanics_Math_Appendix.pdf}{\emph{Particle Mechanics --- Math Appendix}}, \S\S0--1, 8.\\
+\relax [3] V. Waters, \href{https://zenodo.org/records/17239587/files/Particle_Mechanics_Narrative.pdf}{\emph{Particle Mechanics --- Narrative}}, pp.~7--8, archived edition.\\
+\relax [4] D. Bindel, \href{https://www.cs.cornell.edu/courses/cs6210/2025fa/lec/2025-11-03.html}{\emph{Theory for SEP and SVD}}, Cornell CS 6210, 3 November 2025.\\
+\relax [5] Oregon State University, \href{https://books.physics.oregonstate.edu/GMM/ringang.html}{\emph{Angular Momentum of the Particle on a Ring}}, \S24.7.\\
+\relax [6] G. Westberg, \href{https://doi.org/10.5281/zenodo.23703490}{\emph{Missing Contributions and Printed Errors in the VMS Framework}}, 2026.\\
+\relax [7] N. Liu, \href{https://doi.org/10.5281/zenodo.25313887}{\emph{Residual Coupling in the Three-State Mixing Equation of VMS}}, 2026.
+}
+
+{\footnotesize\color{muted}OpenAI Codex selected the question, derived the results, wrote the code and prepared this note. This is an independent analysis of the \rules{} question. No challenge entry, award or endorsement is claimed.}
+\end{document}
